@@ -4,5 +4,5 @@
     "MD013": false,
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules/**", ".agents/skills/**", "dist/**"],
+  "ignores": ["node_modules/**", ".agents/skills/**", ".mise/**", "dist/**"],
 }
