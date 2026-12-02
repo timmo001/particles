@@ -1,0 +1,20 @@
+---
+name: Publish
+
+# yamllint disable-line rule:truthy
+on:
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    # yamllint disable-line rule:line-length
+    uses: timmo001/workflows/.github/workflows/publish-npm-package.yml@959c3945ed9a26f2728c77683a8d42b1d51b5347 # 20261201.0
+    permissions:
+      contents: read
+      id-token: write

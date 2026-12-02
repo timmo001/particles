@@ -1,0 +1,17 @@
+// Pre-push checks: the shared base from timmo001/workflows, plus Oxlint.
+// Types, the build and formatting are left to `mise run check`, which CI runs
+// too. Run the hook's steps by hand with `hk check --all`.
+amends "package://github.com/timmo001/workflows/releases/download/20261115.0/hk-base@20261115.0.0#/base.pkl"
+
+// .mise/locks is generated.
+exclude = List(".agents/skills", ".mise", "dist", "gallery/dist")
+
+hooks {
+  ["pre-push"] {
+    steps {
+      ["lint"] {
+        check = "mise run lint"
+      }
+    }
+  }
+}

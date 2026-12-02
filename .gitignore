@@ -1,0 +1,12 @@
+node_modules/
+dist/
+gallery/dist/
+.env
+
+# Mac OS
+.DS_Store
+.vscode/settings.json
+.idea
+
+# Temp
+temp/

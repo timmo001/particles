@@ -1,0 +1,32 @@
+---
+# The shared Actions, Markdown, YAML and JSON lints. Formatting and Oxlint run
+# in the Check workflow.
+name: Lint
+
+# yamllint disable-line rule:truthy
+on:
+  pull_request: {}
+  push:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    uses: timmo001/workflows/.github/workflows/lint-actionlint.yml@959c3945ed9a26f2728c77683a8d42b1d51b5347 # 20261201.0
+
+  markdownlint:
+    uses: timmo001/workflows/.github/workflows/lint-markdownlint.yml@959c3945ed9a26f2728c77683a8d42b1d51b5347 # 20261201.0
+
+  yamllint:
+    uses: timmo001/workflows/.github/workflows/lint-yamllint.yml@959c3945ed9a26f2728c77683a8d42b1d51b5347 # 20261201.0
+
+  jsonlint:
+    uses: timmo001/workflows/.github/workflows/lint-jsonlint.yml@959c3945ed9a26f2728c77683a8d42b1d51b5347 # 20261201.0
