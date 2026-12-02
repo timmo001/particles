@@ -23,10 +23,10 @@ await renderer.init();
 
 const box = screenBox(innerWidth, innerHeight);
 const camera = new OrthographicCamera(
-    -box.width / 2,
-    box.width / 2,
-    box.height / 2,
-    -box.height / 2,
+  -box.width / 2,
+  box.width / 2,
+  box.height / 2,
+  -box.height / 2,
 );
 camera.position.z = 5;
 
@@ -38,10 +38,10 @@ if (snow !== undefined) scene.add(snow.sprite);
 let last = performance.now();
 
 renderer.setAnimationLoop((now) => {
-    snow?.tick(Math.min((now - last) / 1000, 0.1));
-    last = now;
-    if (snow !== undefined) renderer.compute(snow.step);
-    renderer.render(scene, camera);
+  snow?.tick(Math.min((now - last) / 1000, 0.1));
+  last = now;
+  if (snow !== undefined) renderer.compute(snow.step);
+  renderer.render(scene, camera);
 });
 ```
 
