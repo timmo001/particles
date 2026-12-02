@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- The gallery: every effect running full screen, picked from a bar, over a choice of backgrounds. -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Particles</title>
+        <style>
+            :root {
+                color-scheme: dark light;
+                font-family: system-ui, sans-serif;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                transition: background 0.3s;
+            }
+
+            body[data-background="dark"] {
+                background: #10131a;
+                color: #e8ecf4;
+            }
+
+            body[data-background="light"] {
+                background: #f6f7f9;
+                color: #1c2230;
+            }
+
+            body[data-background="cream"] {
+                background: #f3ead8;
+                color: #3a2e1c;
+            }
+
+            body[data-background="dusk"] {
+                background: linear-gradient(#1d2b53, #7e2553 70%, #ff8a5c);
+                color: #fff;
+            }
+
+            canvas {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+            }
+
+            header {
+                position: relative;
+                z-index: 1;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem 1.5rem;
+                align-items: center;
+                padding: 1rem;
+            }
+
+            .group {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            button {
+                display: inline-flex;
+                gap: 0.4rem;
+                align-items: center;
+                min-height: 2.75rem;
+                padding: 0 0.9rem;
+                border: 1px solid
+                    color-mix(in srgb, currentColor 30%, transparent);
+                border-radius: 999px;
+                background: color-mix(in srgb, currentColor 8%, transparent);
+                color: inherit;
+                font: inherit;
+                cursor: pointer;
+            }
+
+            button[aria-pressed="true"] {
+                background: color-mix(in srgb, currentColor 24%, transparent);
+                border-color: currentColor;
+            }
+
+            button img {
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+
+            #message {
+                position: relative;
+                z-index: 1;
+                padding: 0 1rem;
+            }
+        </style>
+    </head>
+    <body data-background="dark">
+        <header>
+            <div class="group" id="effects" aria-label="Effect"></div>
+            <div class="group" id="backgrounds" aria-label="Background"></div>
+        </header>
+        <p id="message" hidden></p>
+        <script type="module" src="./main.ts"></script>
+    </body>
+</html>
