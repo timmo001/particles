@@ -100,8 +100,7 @@ export const particlesFor = (
   const tints = new Float32Array(count * 3);
   const seeds = new Float32Array(count);
   // Which burst each particle belongs to, and how far into its life it starts
-  const burstOf = new Float32Array(count);
-  const burstStart = new Float32Array(count);
+  const burstTimings = new Float32Array(count * 2);
   const tint = new Color();
 
   for (let index = 0; index < count; index++) {
@@ -137,11 +136,12 @@ export const particlesFor = (
       );
     }
 
-    burstOf[index] = burst;
     // Spread through a burst's life, with a little jitter so they don't tick
     // like a clock
-    burstStart[index] =
-      ((burst + ((burst * 0.618) % 1) * 0.5) / bursts) * burstLife;
+    burstTimings.set(
+      [burst, ((burst + ((burst * 0.618) % 1) * 0.5) / bursts) * burstLife],
+      index * 2,
+    );
     // A burst is all one colour, as a firework shell is
     tint.set(
       effect.colours[(bursting ? burst : index) % effect.colours.length] ??
@@ -155,8 +155,8 @@ export const particlesFor = (
   const velocity = instancedArray(velocities, "vec3");
   const colour = instancedArray(tints, "vec3");
   const seed = instancedArray(seeds, "float");
-  const burstIndex = instancedArray(burstOf, "float");
-  const burstOffset = instancedArray(burstStart, "float");
+  // One buffer for both, as WebGL 2 moves at most four buffers in a pass
+  const burstTiming = instancedArray(burstTimings, "vec2");
   // How far through its burst each particle is, from 0 to 1
   const life = instancedArray(new Float32Array(count), "float");
   const halfWidth = box.width / 2;
@@ -196,11 +196,12 @@ export const particlesFor = (
   const burst = Fn(() => {
     const at = position.element(instanceIndex);
     const flung = velocity.element(instanceIndex);
-    const since = time.add(burstOffset.element(instanceIndex));
+    const own = burstTiming.element(instanceIndex);
+    const since = time.add(own.y);
     const round = floor(since.div(burstLife));
     const age = since.sub(round.mul(burstLife));
     // Each round of each burst pops somewhere new, mostly in the upper half
-    const key = burstIndex.element(instanceIndex).add(round.mul(61));
+    const key = own.x.add(round.mul(61));
 
     const centreX = hash(key)
       .sub(0.5)
