@@ -5,7 +5,7 @@ min_version = "2025.1.0"
 [tools]
 node = "26.13.1"
 bun = "1.5.0"
-hk = "2.13.0"
+hk = "2.19.0"
 pkl = "0.33.1"
 # The linters the shared hk pre-push hook runs.
 uv = "0.13.10"
