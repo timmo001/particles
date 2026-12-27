@@ -29,7 +29,7 @@
     "README.md",
     "LICENSE"
   ],
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "check": "bun run build && bun run lint && bun run typecheck && bun run format:check",
