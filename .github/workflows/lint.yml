@@ -20,13 +20,13 @@ permissions:
 
 jobs:
   actionlint:
-    uses: timmo001/workflows/.github/workflows/lint-actionlint.yml@959c3945ed9a26f2728c77683a8d42b1d51b5347 # 20261201.0
+    uses: timmo001/workflows/.github/workflows/lint-actionlint.yml@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
 
   markdownlint:
-    uses: timmo001/workflows/.github/workflows/lint-markdownlint.yml@959c3945ed9a26f2728c77683a8d42b1d51b5347 # 20261201.0
+    uses: timmo001/workflows/.github/workflows/lint-markdownlint.yml@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
 
   yamllint:
-    uses: timmo001/workflows/.github/workflows/lint-yamllint.yml@959c3945ed9a26f2728c77683a8d42b1d51b5347 # 20261201.0
+    uses: timmo001/workflows/.github/workflows/lint-yamllint.yml@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
 
   jsonlint:
-    uses: timmo001/workflows/.github/workflows/lint-jsonlint.yml@959c3945ed9a26f2728c77683a8d42b1d51b5347 # 20261201.0
+    uses: timmo001/workflows/.github/workflows/lint-jsonlint.yml@637dc264365ccb89a21275deb5c95f12d08e4ccf # 20261223.1
